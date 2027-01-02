@@ -1,0 +1,3 @@
+pytest>=8
+httpx>=0.27
+cloudflare-challenge-solver>=1.0

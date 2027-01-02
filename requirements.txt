@@ -1,0 +1,7 @@
+patchright>=1.40
+fastapi>=0.115
+uvicorn[standard]>=0.30
+#  v4.5.0 optional fast layers - the service degrades gracefully when
+#  these are absent (each layer silently steps aside on ImportError).
+cloudflare-challenge-solver>=1.0
+pydoll-python>=3.0

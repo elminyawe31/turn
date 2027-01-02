@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "provider": "python",
+  "packages": {
+    "python": "3.11"
+  },
+  "buildAptPackages": [
+    "curl",
+    "wget",
+    "build-essential"
+  ],
+  "steps": {
+    "install": {
+      "commands": [
+        "pip install --no-cache-dir -r requirements.txt",
+        "python -m patchright install --with-deps chromium || python -m patchright install chromium"
+      ]
+    }
+  },
+  "deploy": {
+    "startCommand": "bash start.sh",
+    "aptPackages": [
+      "xvfb",
+      "chromium",
+      "chromium-driver",
+      "fonts-liberation",
+      "fonts-dejavu-core",
+      "fonts-noto-color-emoji",
+      "ca-certificates",
+      "procps",
+      "curl",
+      "libnss3",
+      "libnspr4",
+      "libatk1.0-0",
+      "libatk-bridge2.0-0",
+      "libcups2",
+      "libdrm2",
+      "libdbus-1-3",
+      "libxkbcommon0",
+      "libatspi2.0-0",
+      "libxcomposite1",
+      "libxdamage1",
+      "libxfixes3",
+      "libxrandr2",
+      "libgbm1",
+      "libpango-1.0-0",
+      "libcairo2",
+      "libasound2t64"
+    ],
+    "variables": {
+      "PYTHONUNBUFFERED": "1",
+      "PYTHONPATH": "/app",
+      "HOST": "0.0.0.0",
+      "ELMINYAWE_PORT": "8191",
+      "LOG_LEVEL": "info",
+      "MAX_CONCURRENT_SOLVES": "2",
+      "WORKER_WAIT_TIMEOUT": "20",
+      "SOLVE_ATTEMPTS": "14",
+      "PAGE_FETCH_TIMEOUT": "15",
+      "ELMINYAWE_SOLVE_HARD_LIMIT": "180",
+      "ELMINYAWE_HEADLESS": "false",
+      "ELMINYAWE_BROWSER": "chromium",
+      "ELMINYAWE_PROXY_POOL": "false",
+      "ELMINYAWE_PROXY_POOL_AUTO": "true",
+      "ELMINYAWE_PROXY_POOL_PRECHECK": "true",
+      "ELMINYAWE_PROXY_POOL_PRECHECK_TIMEOUT": "8",
+      "ELMINYAWE_PROXY_POOL_ROTATE_MAX": "4",
+      "ELMINYAWE_PROXY_POOL_PROFILE": "solver",
+      "ELMINYAWE_PROXY_POOL_TARGET": "18",
+      "ELMINYAWE_PROXY_POOL_STATE": "/tmp/proxy_pool_state.json",
+      "ELMINYAWE_PROXY_POOL_HARVEST_CONCURRENCY": "4",
+      "ELMINYAWE_PROXY_POOL_HARVEST_MIN_INTERVAL": "240",
+      "ELMINYAWE_PROXY_POOL_MAX_HARVESTS_PER_HOUR": "15",
+      "ELMINYAWE_PROXY_POOL_REFRESH_MIN_INTERVAL": "60",
+      "ELMINYAWE_PROXY_VIP": "",
+      "ELMINYAWE_FASTPATH": "true",
+      "ELMINYAWE_FASTPATH_TIMEOUT": "25",
+      "ELMINYAWE_V8": "true",
+      "ELMINYAWE_V8_TIMEOUT": "20",
+      "ELMINYAWE_PROXY_FALLBACK": "true",
+      "ELMINYAWE_ENGINE": "patchright"
+    }
+  }
+}
